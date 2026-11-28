@@ -87,15 +87,13 @@ fastlane/test_output
 *.pfx
 
 # Internal documentation, agent instructions, and test inputs
-/docs/*
-!/docs/cli-contract.md
+/docs/
 /AGENTS.md
 /CLAUDE.md
 /.agents/
 /SHARED_MEMORY.md
-/skills/yoro/
 /scripts/
-/examples/workspace/
+/examples/
 tests/
 tests.rs
 *_tests.rs
