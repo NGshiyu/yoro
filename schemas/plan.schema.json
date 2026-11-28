@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yoro:schema:plan-0.1.0",
+  "title": "yoro M0 plan preview response",
+  "type": "object",
+  "required": ["schemaVersion", "workspaceId", "status", "errorCode", "data"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "workspaceId": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "status": { "const": "ok" },
+    "errorCode": { "type": "null" },
+    "data": {
+      "type": "object",
+      "required": ["planId", "configurationFingerprint", "machineFingerprint", "executable", "steps", "warnings"],
+      "properties": {
+        "planId": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "configurationFingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "machineFingerprint": { "type": "null" },
+        "executable": { "const": false },
+        "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["id", "scope", "directive", "risk", "knownImpact", "disposition", "confirmationRequired", "command", "workingDirectory", "affectedPaths"],
+      "properties": {
+        "id": { "type": "string" },
+        "scope": { "enum": ["remote", "local"] },
+        "directive": { "type": "string" },
+        "risk": { "enum": ["none", "confirmation", "inspect_options", "unknown"] },
+        "knownImpact": { "const": false },
+        "disposition": { "const": "review_only" },
+        "confirmationRequired": { "type": "boolean" },
+        "command": { "type": "null" },
+        "workingDirectory": { "type": "string" },
+        "affectedPaths": { "type": "array", "maxItems": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

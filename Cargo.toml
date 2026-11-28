@@ -1,0 +1,11 @@
+[workspace]
+members = ["crates/yoro-core", "crates/yoro-cli", "src-tauri"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.1"
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(yoro_internal_tests)"] }

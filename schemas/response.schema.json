@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yoro:schema:response-0.1.0",
+  "title": "yoro M0 CLI response",
+  "type": "object",
+  "required": ["schemaVersion", "workspaceId", "status", "errorCode", "data"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "workspaceId": { "type": ["string", "null"] },
+    "status": { "enum": ["ok", "error"] },
+    "errorCode": { "type": ["string", "null"] },
+    "data": { "type": "object" }
+  },
+  "additionalProperties": false,
+  "$comment": "M0 envelope only. Command-specific schemas and executable-plan contract are M1 work."
+}

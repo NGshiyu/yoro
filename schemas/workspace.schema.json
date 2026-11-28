@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yoro:schema:workspace-0.1.0",
+  "title": "yoro workspace preview, save and current response",
+  "type": "object",
+  "required": ["schemaVersion", "workspaceId", "status", "errorCode", "data"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "workspaceId": { "type": ["string", "null"] },
+    "status": { "enum": ["ok", "error"] },
+    "errorCode": { "type": ["string", "null"] },
+    "data": {
+      "oneOf": [
+        { "$ref": "#/$defs/preview" },
+        { "$ref": "#/$defs/activeWorkspace" },
+        { "$ref": "#/$defs/error" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mode": { "enum": ["create", "existing"] },
+    "change": {
+      "type": "object",
+      "required": ["path", "kind", "content"],
+      "properties": {
+        "path": { "type": "string" },
+        "kind": { "enum": ["create_directory", "create_file", "save_registration", "backup_registration"] },
+        "content": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "preview": {
+      "type": "object",
+      "required": ["planId", "mode", "parentPath", "remotePath", "localPath", "changes", "notices"],
+      "properties": {
+        "planId": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "mode": { "$ref": "#/$defs/mode" },
+        "parentPath": { "type": ["string", "null"] },
+        "remotePath": { "type": "string" },
+        "localPath": { "type": "string" },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } },
+        "notices": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "activeWorkspace": {
+      "type": "object",
+      "required": ["workspaceId", "mode", "remotePath", "localPath"],
+      "properties": {
+        "workspaceId": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "mode": { "$ref": "#/$defs/mode" },
+        "remotePath": { "type": "string" },
+        "localPath": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "required": ["message"],
+      "properties": { "message": { "type": "string" } },
+      "additionalProperties": false
+    }
+  }
+}

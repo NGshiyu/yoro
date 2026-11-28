@@ -31,6 +31,17 @@ playground.xcworkspace
 
 .build/
 
+# yoro build outputs
+node_modules/
+dist/
+target/
+.DS_Store
+.vscode/
+.idea/
+.DS_Store?
+*.swp
+*.swo
+
 # CocoaPods
 #
 # We recommend against adding the Pods directory to your .gitignore. However
@@ -58,5 +69,65 @@ Carthage/Build/
 
 fastlane/report.xml
 fastlane/Preview.html
+.hindsight/
+.omp/
 fastlane/screenshots/**/*.png
 fastlane/test_output
+*.log
+.env
+.env.*
+!.env.example
+.cursor/
+
+# Local credentials
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Internal documentation, agent instructions, and test inputs
+/docs/*
+!/docs/cli-contract.md
+/AGENTS.md
+/CLAUDE.md
+/.agents/
+/SHARED_MEMORY.md
+/skills/yoro/
+/scripts/
+/examples/workspace/
+tests/
+tests.rs
+*_tests.rs
+
+# Durable build ledger and local test artifacts
+/.build-ledger/
+/.tmp/
+
+# Tauri regenerates these schemas during builds.
+/src-tauri/gen/
+
+# Local agent settings.
+/.claude/
+
+# Tool caches and compiler backups
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+*.rs.bk
+rustc-ice-*.txt
+
+# Local packages and disk images
+*.app/
+*.dmg
+*.pkg
+*.deb
+*.AppImage
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Keep sanitized environment templates available.
+!.env.sample
+!.env.template

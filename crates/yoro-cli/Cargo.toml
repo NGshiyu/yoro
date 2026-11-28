@@ -1,0 +1,17 @@
+[package]
+name = "yoro-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "yoro"
+path = "src/main.rs"
+
+[dependencies]
+yoro-core = { path = "../yoro-core" }
+serde = "1"
+serde_json = "1"
